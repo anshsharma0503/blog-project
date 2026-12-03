@@ -1,0 +1,30 @@
+<div class="form-group">
+    <label for="coverImage">Cover image <span class="muted">(optional)</span></label>
+    <% if (editing && blog.coverImageURL && blog.coverImageURL !== '/images/default-blog.svg') { %>
+        <img class="cover-preview" src="<%= blog.coverImageURL %>" alt="Current cover" onerror="this.hidden = true">
+    <% } %>
+    <input type="file" id="coverImage" name="coverImage" class="form-control file-input"
+        accept="image/jpeg,image/png,image/gif,image/webp" aria-describedby="cover-hint">
+    <p id="cover-hint" class="form-hint">
+        <% if (editing) { %>Leave empty to keep the current image. <% } %>JPEG, PNG, GIF, or WebP, up to 5 MB.
+    </p>
+    <img id="cover-preview" class="cover-preview new-preview" alt="Selected cover preview" hidden>
+</div>
+
+<script>
+    document.getElementById('coverImage').addEventListener('change', (event) => {
+        const preview = document.getElementById('cover-preview');
+        const file = event.target.files[0];
+        preview.hidden = true;
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = () => {
+                if (event.target.files[0] !== file) return;
+                preview.src = reader.result;
+                preview.hidden = false;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>

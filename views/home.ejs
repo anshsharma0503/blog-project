@@ -2,97 +2,83 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>BlogApp – Share Your Story</title>
-    <meta name="description" content="A modern blogging platform. Read, write and share stories that matter.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BlogApp</title>
+    <meta name="description" content="Read and share posts on BlogApp.">
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <%- include('partials/navbar') %>
 
-<%- include('partials/navbar') %>
+    <%
+        const featured = page === 1 ? blogs[0] : null;
+        const latest = featured ? blogs.slice(1) : blogs;
+    %>
+    <main class="container home">
+        <h1 class="page-title">Our blog</h1>
 
-<div class="page-wrap">
-<div class="container">
-
-    <!-- Hero -->
-    <div class="hero">
-        <h1 class="hero-title">Stories Worth Reading</h1>
-        <p class="hero-sub">Discover ideas, thoughts and stories from writers around the world.</p>
-
-        <% if(!user){ %>
-        <div style="margin-top:1.5rem;display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;">
-            <a href="/user/signup" class="btn btn-primary btn-lg">Start Writing Free</a>
-            <a href="/user/login"  class="btn btn-ghost  btn-lg">Sign In</a>
-        </div>
-        <% } %>
-    </div>
-
-    <!-- Blog Grid -->
-    <% if(blogs.length === 0){ %>
-
-        <div class="empty-state">
-            <div class="empty-icon">📝</div>
-            <h2 class="empty-title">No posts yet</h2>
-            <p class="empty-sub">Be the first to share something great.</p>
-            <% if(user){ %>
-                <a href="/blog/new" class="btn btn-primary">Write First Post</a>
-            <% } else { %>
-                <a href="/user/signup" class="btn btn-primary">Get Started</a>
-            <% } %>
-        </div>
-
-    <% } else { %>
-
-        <h2 class="section-title">Latest Posts</h2>
-
-        <div class="blog-grid">
-        <% blogs.forEach(function(blog){ %>
-
-            <article class="blog-card">
-
-                <img
-                    class="blog-card-cover"
-                    src="<%= blog.coverImageURL %>"
-                    alt="<%= blog.title %>"
-                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
-                >
-                <div class="blog-card-cover" style="display:none;background:linear-gradient(135deg,#1e1b4b,#0c4a6e);align-items:center;justify-content:center;font-size:2.5rem;">✍️</div>
-
-                <div class="blog-card-body">
-                    <span class="blog-card-tag">Article</span>
-
-                    <a href="/blog/view/<%= blog._id %>" class="blog-card-title">
-                        <%= blog.title %>
-                    </a>
-
-                    <p class="blog-card-excerpt">
-                        <%= blog.body.substring(0, 160) %>…
+        <% if (featured) { %>
+            <article class="feature">
+                <div class="feature-copy">
+                    <p class="post-meta">
+                        <span><%= featured.createdBy?.fullName || 'Unknown author' %></span>
+                        <%- include('partials/postDate', { value: featured.createdAt, format: 'medium' }) %>
                     </p>
-
-                    <div class="blog-card-meta">
-                        <div class="blog-card-author">
-                            <div class="avatar">
-                                <%= blog.createdBy.fullName.charAt(0).toUpperCase() %>
-                            </div>
-                            <span><%= blog.createdBy.fullName %></span>
-                        </div>
-                        <span><%= new Date(blog.createdAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) %></span>
-                    </div>
+                    <h2><a href="/blog/view/<%= featured._id %>"><%= featured.title %></a></h2>
+                    <p class="feature-excerpt"><%= featured.body.length > 220 ? featured.body.slice(0, 220).trimEnd() + '…' : featured.body %></p>
+                    <a class="btn btn-outline" href="/blog/view/<%= featured._id %>">Read post <span aria-hidden="true">↗</span></a>
                 </div>
+                <a class="feature-image" href="/blog/view/<%= featured._id %>" aria-label="<%= featured.title %>">
+                    <%- include('partials/cover', { blog: featured, eager: true }) %>
+                </a>
             </article>
+        <% } %>
 
-        <% }); %>
-        </div>
+        <% if (latest.length) { %>
+            <section class="post-index" aria-labelledby="latest-posts">
+                <h2 id="latest-posts"><%= page > 1 ? 'Older posts' : 'Latest posts' %></h2>
+                <div class="post-grid">
+                    <% latest.forEach((blog) => { %>
+                        <article class="post-card">
+                            <a class="post-card-link" href="/blog/view/<%= blog._id %>">
+                                <%- include('partials/cover', { blog, eager: false }) %>
+                                <h3><%= blog.title %></h3>
+                            </a>
+                            <p class="post-meta">
+                                <span><%= blog.createdBy?.fullName || 'Unknown author' %></span>
+                                <%- include('partials/postDate', { value: blog.createdAt, format: 'medium' }) %>
+                            </p>
+                        </article>
+                    <% }); %>
+                </div>
+            </section>
+        <% } %>
 
-    <% } %>
+        <% if (!blogs.length) { %>
+            <section class="empty-state">
+                <h2>No posts yet</h2>
+                <% if (user) { %>
+                    <a href="/blog/new" class="btn btn-primary">Write a post</a>
+                <% } else { %>
+                    <a href="/user/signup" class="btn btn-primary">Sign up to write</a>
+                <% } %>
+            </section>
+        <% } %>
 
-</div>
-</div>
+        <% if (page > 1 || hasNextPage) { %>
+            <nav class="pagination" aria-label="Posts">
+                <% if (page > 1) { %>
+                    <a class="btn btn-outline" href="<%= page === 2 ? '/' : '/?page=' + (page - 1) %>" rel="prev">← Newer posts</a>
+                <% } %>
+                <% if (hasNextPage) { %>
+                    <a class="btn btn-outline" href="/?page=<%= page + 1 %>" rel="next">Older posts →</a>
+                <% } %>
+            </nav>
+        <% } %>
+    </main>
 
-<!-- Footer -->
-<footer style="text-align:center;padding:2.5rem 0;margin-top:4rem;border-top:1px solid var(--border);color:var(--text-3);font-size:.8rem;">
-    <span>© <%= new Date().getFullYear() %> BlogApp &nbsp;·&nbsp; Built with ❤️</span>
-</footer>
-
+    <footer class="site-footer">
+        <div class="container">© <%= new Date().getFullYear() %> BlogApp</div>
+    </footer>
 </body>
 </html>

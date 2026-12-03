@@ -1,0 +1,6 @@
+<div class="cover">
+    <% if (blog.coverImageURL && blog.coverImageURL !== '/images/default-blog.svg') { %>
+        <img src="<%= blog.coverImageURL %>" alt="" loading="<%= eager ? 'eager' : 'lazy' %>"
+            onerror="this.hidden = true">
+    <% } %>
+</div>

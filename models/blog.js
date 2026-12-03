@@ -22,6 +22,8 @@ const blogSchema = new mongoose.Schema(
         default: "/images/default-blog.svg",
     },
 
+    coverImagePublicId: String,
+
     createdBy: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "user",
@@ -30,14 +32,11 @@ const blogSchema = new mongoose.Schema(
     },
 
 },
-{ timestamps: true }
+{ timestamps: true, optimisticConcurrency: true }
 );
 
 
-// ======================
-// INDEX FOR FAST HOMEPAGE
-// ======================
-blogSchema.index({ createdAt: -1 });
+blogSchema.index({ createdAt: -1, _id: -1 });
 
 
 const Blog = mongoose.model("blog", blogSchema);

@@ -2,71 +2,40 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>Sign Up – BlogApp</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign up – BlogApp</title>
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <%- include('partials/navbar') %>
 
-<%- include('partials/navbar') %>
-
-<div class="page-wrap" style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding-top:4rem;">
-<div class="container-sm" style="width:100%;">
-
-    <div class="form-card">
-
-        <div style="text-align:center;margin-bottom:1.5rem;">
-            <div style="font-size:2.5rem;margin-bottom:.75rem;">🚀</div>
-            <h1 class="form-title">Create account</h1>
-            <p class="form-subtitle">Join BlogApp and start sharing your stories</p>
-        </div>
+    <main class="container auth-page">
+        <h1 class="page-title">Create an account</h1>
 
         <% if (locals.error) { %>
-        <div class="alert alert-error" style="margin-bottom: 1.5rem;">
-            ⚠️ <%= error %>
-        </div>
+            <p class="alert" role="alert"><%= error %></p>
         <% } %>
 
         <form method="POST" action="/user/signup" id="signup-form">
-
             <div class="form-group">
-                <label class="form-label" for="fullName">Full name</label>
-                <input id="fullName" name="fullName"
-                    class="form-control"
-                    placeholder="Jane Doe" required autocomplete="name">
+                <label for="fullName">Full name</label>
+                <input id="fullName" name="fullName" class="form-control"
+                    value="<%= fullName %>" required minlength="2" autocomplete="name">
             </div>
-
             <div class="form-group">
-                <label class="form-label" for="email">Email address</label>
-                <input id="email" name="email" type="email"
-                    class="form-control"
-                    placeholder="you@example.com" required autocomplete="email">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" class="form-control"
+                    value="<%= email %>" required autocomplete="email">
             </div>
-
             <div class="form-group">
-                <label class="form-label" for="password">Password</label>
-                <input id="password" name="password" type="password"
-                    class="form-control"
-                    placeholder="At least 6 characters" required minlength="6" autocomplete="new-password">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" class="form-control"
+                    required minlength="6" autocomplete="new-password" aria-describedby="password-hint">
+                <p class="form-hint" id="password-hint">At least 6 characters.</p>
             </div>
-
-            <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top:.5rem;">
-                Create Account
-            </button>
-
+            <button type="submit" class="btn btn-primary btn-block">Create account</button>
         </form>
-
-        <div class="divider"></div>
-
-        <p style="text-align:center;font-size:.875rem;color:var(--text-3);">
-            Already have an account?
-            <a href="/user/login" style="color:var(--primary);font-weight:600;"> Sign in</a>
-        </p>
-
-    </div>
-
-</div>
-</div>
-
+        <p class="form-footer">Already have an account? <a href="/user/login">Sign in</a></p>
+    </main>
 </body>
 </html>

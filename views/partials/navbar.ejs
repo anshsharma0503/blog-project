@@ -1,37 +1,18 @@
-<nav class="navbar">
-    <div class="container navbar-inner">
+<header class="site-header">
+    <nav class="container site-nav" aria-label="Main navigation">
+        <a href="/" class="wordmark">BlogApp</a>
 
-        <a href="/" class="navbar-brand">
-            <span class="brand-emoji">✍️</span>
-            BlogApp
-        </a>
-
-        <div class="navbar-right">
-
-            <% if(user){ %>
-
-                <a href="/blog/new" class="btn btn-primary btn-sm">
-                    + New Post
-                </a>
-
-                <div class="nav-user">
-                    <div class="avatar" style="width:26px;height:26px;font-size:.68rem;">
-                        <%= user.fullName.charAt(0).toUpperCase() %>
-                    </div>
-                    <span style="font-size:.82rem;color:var(--text-2);">
-                        <%= user.fullName.split(' ')[0] %>
-                    </span>
-                </div>
-
-                <a href="/user/logout" class="btn btn-ghost btn-sm">Logout</a>
-
+        <div class="nav-actions">
+            <% if (user) { %>
+                <span class="nav-user"><%= user.fullName %></span>
+                <a href="/blog/new" class="btn btn-primary">New post</a>
+                <form method="POST" action="/user/logout">
+                    <button type="submit" class="btn btn-plain">Log out</button>
+                </form>
             <% } else { %>
-
-                <a href="/user/login"  class="btn btn-ghost   btn-sm">Login</a>
-                <a href="/user/signup" class="btn btn-primary btn-sm">Sign Up</a>
-
+                <a href="/user/login" class="btn btn-plain">Sign in</a>
+                <a href="/user/signup" class="btn btn-outline">Sign up</a>
             <% } %>
-
         </div>
-    </div>
-</nav>
+    </nav>
+</header>

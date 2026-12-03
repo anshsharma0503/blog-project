@@ -29,9 +29,6 @@ const commentSchema = new mongoose.Schema(
 );
 
 
-// ======================
-// FAST COMMENT FETCH FOR BLOG PAGE
-// ======================
 commentSchema.index({ blogId: 1, createdAt: -1 });
 
 

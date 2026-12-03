@@ -1,0 +1,4 @@
+<% const date = new Date(value); %>
+<% if (value && !Number.isNaN(date.getTime())) { %>
+    <time datetime="<%= date.toISOString() %>"><%= date.toLocaleDateString('en-US', { dateStyle: format }) %></time>
+<% } %>

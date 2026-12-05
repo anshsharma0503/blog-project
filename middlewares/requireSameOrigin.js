@@ -1,5 +1,6 @@
 const safeMethods = new Set(["GET", "HEAD", "OPTIONS"]);
-const configuredOrigin = process.env.APP_ORIGIN && new URL(process.env.APP_ORIGIN).origin;
+const publicUrl = process.env.APP_ORIGIN || process.env.RENDER_EXTERNAL_URL;
+const configuredOrigin = publicUrl && new URL(publicUrl).origin;
 
 function requireSameOrigin(req, res, next) {
     if (safeMethods.has(req.method)) return next();

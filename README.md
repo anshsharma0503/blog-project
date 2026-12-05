@@ -14,7 +14,7 @@ If Atlas rejects authentication, open **Database Access** to verify the database
 
 1. Use `npm ci --omit=dev` to install and `npm start` to launch the app.
 2. Set `NODE_ENV=production` and configure `MONGO_URI`, `SECRET`, and the three Cloudinary variables from `.env.example` in the host's environment. The app uses the host's `PORT` when provided.
-3. Serve the site over HTTPS and set `APP_ORIGIN` to its public origin, such as `https://blog.example.com`. Authentication cookies require HTTPS in production.
+3. Serve the site over HTTPS. On Render, the app uses the service's `RENDER_EXTERNAL_URL` by default. Set `APP_ORIGIN` to your custom domain's HTTPS origin, such as `https://blog.example.com`, or to the public origin if you deploy on another host. Authentication cookies require HTTPS in production.
 4. If the app runs behind a reverse proxy, set `TRUST_PROXY_HOPS` to the number of trusted proxy hops between clients and the app. For a single proxy that supplies the forwarding headers and has exclusive access to the app, use `1`. This lets the login and signup rate limiter identify client IP addresses.
 5. Use `/healthz` for health checks. It returns `200` when MongoDB is connected and `503` otherwise.
 
